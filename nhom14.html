@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Công thức tính lương & Chấm công Việt Nam</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --line: #e2e8f0;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --dark-card: #0f172a;
+      --money: #4ade80;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 15px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    main {
+      max-width: 980px;
+      margin: auto;
+      padding: 36px 18px 64px;
+    }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-top: 4px solid var(--accent);
+      border-radius: 16px;
+      padding: 24px 26px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: clamp(26px, 4.5vw, 38px);
+      line-height: 1.15;
+      margin: 4px 0 8px;
+      letter-spacing: -0.03em;
+    }
+
+    h2 {
+      font-size: 20px;
+      margin: 0 0 12px;
+    }
+
+    h3 {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+
+    p { margin: 8px 0; }
+    small, .muted { color: var(--muted); }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+    }
+
+    .tab-btn {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid transparent;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn:hover { background: #e2e8f0; }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid #bfdbfe;
+      padding: 6px 12px;
+      font-size: 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn-ghost:hover { background: var(--accent-soft); }
+
+    .btn-primary {
+      border: 0;
+      background: var(--accent);
+      color: #fff;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover { background: #1e40af; }
+
+    .btn-success {
+      border: 0;
+      background: #059669;
+      color: #fff;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-success:hover { background: #047857; }
+
+    /* Thẻ công thức */
+    article, .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px 24px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.025);
+    }
+
+    .math {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.25em;
+      font: 600 clamp(22px, 4vw, 31px)/1.3 Georgia, "Times New Roman", serif;
+      color: var(--ink);
+    }
+
+    .math button {
+      font: italic 600 1em Georgia, "Times New Roman", serif;
+      padding: 2px 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .math button:hover,
+    .math button[aria-expanded="true"] {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .math sub { font-size: 0.52em; }
+
+    .frac {
+      display: inline-grid;
+      text-align: center;
+      font-size: 0.85em;
+      margin: 0 2px;
+    }
+
+    .frac > span:first-child { border-bottom: 2px solid var(--ink); padding-bottom: 2px; }
+    .frac > span:last-child { padding-top: 2px; }
+
+    .explain {
+      margin-top: 14px;
+      padding: 12px 16px;
+      background: #f8fafc;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      font-size: 14px;
+    }
+
+    .explain b { color: var(--accent); }
+    .explain p { margin: 4px 0; }
+    .explain small { display: block; margin-top: 6px; color: var(--muted); }
+
+    details {
+      margin-top: 14px;
+      border-top: 1px dashed var(--line);
+      padding-top: 10px;
+    }
+
+    summary {
+      cursor: pointer;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    summary:hover { text-decoration: underline; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .tile {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+    }
+
+    .tile b {
+      display: block;
+      color: var(--ink);
+      font-size: 20px;
+      margin-top: 2px;
+    }
+
+    .formula {
+      background: var(--accent-soft);
+      color: #1e3a8a;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      margin: 10px 0;
+    }
+
+    .note {
+      border-left: 3px solid #f59e0b;
+      background: #fffbeb;
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 14px;
+      margin: 10px 0;
+    }
+
+    .scroll { overflow-x: auto; }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 13.5px;
+      font-variant-numeric: tabular-nums;
+      margin: 10px 0;
+    }
+
+    th, td {
+      padding: 8px 9px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-size: 12.5px;
+      color: #334155;
+      white-space: nowrap;
+    }
+
+    .num { text-align: right; white-space: nowrap; }
+
+    /* Chấm công */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .toolbar-left {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: flex-end;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .att-table select,
+    .att-table input {
+      margin-top: 0;
+      padding: 5px 6px;
+      font-size: 13px;
+    }
+
+    .att-table input[type="number"] {
+      width: 72px;
+      text-align: right;
+    }
+
+    .weekend-row {
+      background: #f8fafc;
+      color: #64748b;
+    }
+
+    .sync-banner {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    /* Máy tính lương */
+    .calc {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+      margin-top: 14px;
+    }
+
+    .inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    label {
+      font-size: 12.5px;
+      color: #334155;
+      font-weight: 600;
+      display: block;
+    }
+
+    input, select {
+      width: 100%;
+      font: inherit;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+      margin-top: 4px;
+    }
+
+    input:focus, select:focus {
+      outline: 2px solid #93c5fd;
+      border-color: var(--accent);
+    }
+
+    .result {
+      background: var(--dark-card);
+      color: #f8fafc;
+      border-radius: 14px;
+      padding: 20px;
+      align-self: start;
+    }
+
+    .result .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 8px 0;
+      font-size: 14px;
+    }
+
+    .result .row span:last-child { font-weight: 600; text-align: right; }
+
+    .net {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--money);
+      letter-spacing: -0.02em;
+      margin: 4px 0 12px;
+    }
+
+    .result p, .result small { color: #cbd5e1; }
+    .warning { color: #c2410c; font-weight: 600; font-size: 13.5px; }
+
+    @media (max-width: 760px) {
+      .calc { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 540px) {
+      main { padding: 16px 10px 44px; }
+      header, article, .card { padding: 16px 14px; }
+      .inputs { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: white; }
+      main { max-width: none; padding: 0; }
+      .tabs, button { display: none !important; }
+      .tab-panel { display: block !important; }
+      * { print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="badge">Việt Nam · Lương tháng & Chấm công · 12.2026</span>
+      <h1>Hệ thống công thức lương & Chấm công</h1>
+      <p class="muted" style="margin:0;">Tra cứu công thức tương tác, chấm công theo tháng và tự động đẩy số liệu sang máy tính lương.</p>
+
+      <nav class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="formula-tab">1. Công thức tương tác</button>
+        <button type="button" class="tab-btn" data-tab="attendance-tab">2. Bảng chấm công</button>
+        <button type="button" class="tab-btn" data-tab="salary-tab">3. Máy tính lương</button>
+      </nav>
+    </header>
+
+    <!-- TAB 1: CÔNG THỨC TƯƠNG TÁC -->
+    <section id="formula-tab" class="tab-panel active">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <span class="muted">Bấm vào từng ký hiệu màu xanh để xem giải thích và ví dụ cụ thể.</span>
+        <button type="button" class="btn-ghost" id="toggleAll">Mở tất cả bảng phụ</button>
+      </div>
+
+      <article>
+        <h3>1. Lương thực nhận</h3>
+        <div class="math">
+          <button aria-expanded="false" data-k="N">N</button><span>=</span>
+          <button aria-expanded="false" data-k="G">G</button><span>−</span>
+          <button aria-expanded="false" data-k="B">B</button><span>−</span>
+          <button aria-expanded="false" data-k="T">T</button><span>−</span>
+          <button aria-expanded="false" data-k="K">K</button>
+        </div>
+        <div hidden class="explain"></div>
+        <details>
+          <summary>Khấu trừ và chi phí doanh nghiệp</summary>
+          <div class="formula">Net = Gross − BH NLĐ − Thuế TNCN − Khấu trừ hợp pháp khác</div>
+          <div class="formula">Chi phí DN = Gross + BH phần DN + kinh phí công đoàn (2%) + phúc lợi khác</div>
+        </details>
+      </article>
+
+      <article>
+        <h3>2. Tổng thu nhập</h3>
+        <div class="math">
+          <button aria-expanded="false" data-k="G">G</button><span>=</span>
+          <button aria-expanded="false" data-k="L">L</button><span>+</span>
+          <button aria-expanded="false" data-k="P">P</button><span>+</span>
+          <button aria-expanded="false" data-k="O">O</button><span>+</span>
+          <button aria-expanded="false" data-k="D">D</button><span>+</span>
+          <button aria-expanded="false" data-k="R">R</button>
+        </div>
+        <div hidden class="explain"></div>
+      </article>
+
+      <article>
+        <h3>3. Lương theo ngày công</h3>
+        <div class="math">
+          <button aria-expanded="false" data-k="L">L</button><span>=</span>
+          <span class="frac">
+            <span><button aria-expanded="false" data-k="M">M</button></span>
+            <span><button aria-expanded="false" data-k="c">c</button></span>
+          </span>
+          <span>×</span>
+          <button aria-expanded="false" data-k="d">d</button>
+        </div>
+        <div hidden class="explain"></div>
+        <details>
+          <summary>Ghi chú nghỉ phép & tính công</summary>
+          <div class="note">Phép năm thông thường: 12 ngày/năm đủ 12 tháng làm việc; cứ đủ 5 năm làm việc cho cùng NSDLĐ thêm 1 ngày. Nghỉ lễ, Tết hưởng nguyên lương. Thử việc ít nhất 85% lương công việc đó.</div>
+        </details>
+      </article>
+
+      <article>
+        <h3>4. Làm thêm giờ & Ca đêm</h3>
+        <div class="math">
+          <button aria-expanded="false" data-k="O">O</button><span>=</span>
+          <button aria-expanded="false" data-k="W">W</button><span>× ∑ᵢ(</span>
+          <button aria-expanded="false" data-k="a">α<sub>i</sub></button><span>×</span>
+          <button aria-expanded="false" data-k="h">h<sub>i</sub></button><span>)</span>
+        </div>
+        <div hidden class="explain"></div>
+        <details>
+          <summary>Bảng hệ số làm thêm</summary>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr><th>Thời điểm</th><th class="num">OT ban ngày</th><th class="num">OT ban đêm</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Ngày làm việc bình thường</td><td class="num">150%</td><td class="num">200% / 210%</td></tr>
+                <tr><td>Ngày nghỉ hằng tuần</td><td class="num">200%</td><td class="num">270%</td></tr>
+                <tr><td>Ngày lễ, Tết, nghỉ hưởng lương</td><td class="num">300%</td><td class="num">390%</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </article>
+
+      <article>
+        <h3>5. Bảo hiểm bắt buộc & Thuế TNCN</h3>
+        <div class="math">
+          <button aria-expanded="false" data-k="B">B</button><span>= 9,5% ×</span>
+          <button aria-expanded="false" data-k="S">S</button><span>+ 1% ×</span>
+          <button aria-expanded="false" data-k="U">U</button>
+          <span style="margin:0 12px; color:#94a3b8;">|</span>
+          <button aria-expanded="false" data-k="T">T</button><span>=</span>
+          <button aria-expanded="false" data-k="X">X</button><span>×</span>
+          <button aria-expanded="false" data-k="r">r<sub>j</sub></button><span>−</span>
+          <button aria-expanded="false" data-k="q">q<sub>j</sub></button>
+        </div>
+        <div hidden class="explain"></div>
+        <details>
+          <summary>Bảng thuế lũy tiến 2026</summary>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr><th>Bậc</th><th>Thu nhập tính thuế/tháng</th><th class="num">Thuế suất</th><th>Thuế tính nhanh</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>Đến 10 triệu</td><td class="num">5%</td><td>T × 5%</td></tr>
+                <tr><td>2</td><td>Trên 10 – 30 triệu</td><td class="num">10%</td><td>T × 10% − 0,5 triệu</td></tr>
+                <tr><td>3</td><td>Trên 30 – 60 triệu</td><td class="num">20%</td><td>T × 20% − 3,5 triệu</td></tr>
+                <tr><td>4</td><td>Trên 60 – 100 triệu</td><td class="num">30%</td><td>T × 30% − 9,5 triệu</td></tr>
+                <tr><td>5</td><td>Trên 100 triệu</td><td class="num">35%</td><td>T × 35% − 14,5 triệu</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </article>
+    </section>
+
+    <!-- TAB 2: BẢNG CHẤM CÔNG -->
+    <section id="attendance-tab" class="tab-panel">
+      <div class="card">
+        <h2>Bảng chấm công tháng</h2>
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <label>Tháng
+              <select id="att-month" style="width:110px;">
+                <option value="1">Tháng 1</option><option value="2">Tháng 2</option>
+                <option value="3">Tháng 3</option><option value="4">Tháng 4</option>
+                <option value="5">Tháng 5</option><option value="6">Tháng 6</option>
+                <option value="7">Tháng 7</option><option value="8">Tháng 8</option>
+                <option value="9">Tháng 9</option><option value="10">Tháng 10</option>
+                <option value="11">Tháng 11</option><option value="12" selected>Tháng 12</option>
+              </select>
+            </label>
+            <label>Năm
+              <input id="att-year" type="number" min="2024" max="2035" value="2026" style="width:95px;">
+            </label>
+            <label>Chế độ nghỉ tuần
+              <select id="att-schedule" style="width:185px;">
+                <option value="sat-sun" selected>Nghỉ T7 & CN (T2–T6)</option>
+                <option value="sun">Chỉ nghỉ CN (T2–T7)</option>
+              </select>
+            </label>
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" class="btn-ghost" id="btn-fill-full">Điền đủ công mẫu</button>
+            <button type="button" class="btn-ghost" id="btn-clear-ot">Xóa giờ OT</button>
+            <button type="button" class="btn-success" id="btn-sync-salary">Đẩy sang máy tính lương →</button>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="tile">Công chuẩn tháng<b id="sum-std">0</b></div>
+          <div class="tile">Công hưởng lương<b id="sum-paid">0</b></div>
+          <div class="tile">Nghỉ phép / Lễ<b id="sum-leave">0</b></div>
+          <div class="tile">Nghỉ không lương<b id="sum-unpaid">0</b></div>
+          <div class="tile">OT ngày thường (150%)<b id="sum-ot1">0 h</b></div>
+          <div class="tile">OT cuối tuần (200%)<b id="sum-ot2">0 h</b></div>
+          <div class="tile">Giờ ca đêm (+30%)<b id="sum-night">0 h</b></div>
+        </div>
+
+        <div class="scroll" style="max-height: 460px; overflow-y: auto; border: 1px solid var(--line); border-radius: 10px;">
+          <table class="att-table" style="margin:0;">
+            <thead style="position: sticky; top: 0; z-index: 2;">
+              <tr>
+                <th>Ngày</th>
+                <th>Thứ</th>
+                <th>Trạng thái chấm công</th>
+                <th class="num">OT thường (h)</th>
+                <th class="num">OT cuối tuần (h)</th>
+                <th class="num">Ca đêm (h)</th>
+              </tr>
+            </thead>
+            <tbody id="att-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: MÁY TÍNH LƯƠNG -->
+    <section id="salary-tab" class="tab-panel">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <h2 style="margin:0;">Máy tính lương chi tiết</h2>
+          <button type="button" class="btn-primary" id="reset">Đặt lại ví dụ</button>
+        </div>
+
+        <div id="sync-banner" class="sync-banner" style="margin-top:12px;">
+          Đã đồng bộ số liệu từ bảng chấm công sang máy tính lương!
+        </div>
+
+        <div class="calc">
+          <div>
+            <div class="inputs">
+              <label>Kỳ lương
+                <select id="period">
+                  <option value="26">07–12/2026</option>
+                  <option value="early">01–06/2026</option>
+                  <option value="27">01/2027 trở đi*</option>
+                </select>
+              </label>
+              <label>Vùng
+                <select id="region">
+                  <option value="0">I</option>
+                  <option value="1">II</option>
+                  <option value="2">III</option>
+                  <option value="3">IV</option>
+                </select>
+              </label>
+              <label>Lương công việc/tháng<input id="salary" type="number" min="0" value="20000000"></label>
+              <label>Công chuẩn<input id="standard" type="number" min="1" max="31" value="22"></label>
+              <label>Công hưởng lương<input id="paid" type="number" min="0" value="22" step="0.5"></label>
+              <label>Phụ cấp thực trả<input id="allowance" type="number" min="0" value="1000000"></label>
+              <label>Thưởng + thu khác<input id="bonus" type="number" min="0" value="2000000"></label>
+              <label>Lương căn cứ đóng BH<input id="base" type="number" min="0" value="20000000"></label>
+              <label>Đơn giá giờ W<input id="wage" type="number" min="0" value="113636"></label>
+              <label>Giờ OT ngày thường (150%)<input id="ot1" type="number" min="0" value="8" step="0.5"></label>
+              <label>Giờ OT nghỉ tuần (200%)<input id="ot2" type="number" min="0" value="0" step="0.5"></label>
+              <label>Giờ OT lễ (300%)<input id="ot3" type="number" min="0" value="0" step="0.5"></label>
+              <label>Giờ ca đêm thường (+30%)<input id="night" type="number" min="0" value="0" step="0.5"></label>
+              <label>Khoản miễn thuế khác<input id="exempt" type="number" min="0" value="0"></label>
+              <label>Người phụ thuộc hợp lệ<input id="dep" type="number" min="0" value="0" step="1"></label>
+              <label>Giảm trừ thuế hợp lệ khác<input id="ded" type="number" min="0" value="0"></label>
+              <label>Khấu trừ Net khác<input id="other" type="number" min="0" value="0"></label>
+            </div>
+            <p id="warnings" class="warning" aria-live="polite"></p>
+          </div>
+          <div class="result" aria-live="polite">
+            <small>TIỀN THỰC NHẬN (NET)</small>
+            <div id="net" class="net"></div>
+            <div id="rows"></div>
+            <p><small>Chi phí DN minh họa đã gồm BH phần DN và kinh phí công đoàn 2%, chưa gồm phúc lợi khác.</small></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // --- CHUYỂN TAB ---
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // --- GHI CHÚ CÔNG THỨC ---
+    const notes = {
+      N: ["Lương thực nhận", "Số tiền còn lại sau khi trừ bảo hiểm, thuế và các khoản khấu trừ khác.", "24.363.632 − 2.100.000 − 270.000 − 0 = 21.993.632 đ"],
+      G: ["Tổng thu nhập trước khấu trừ", "Cộng các khoản thực trả trong kỳ, mỗi khoản chỉ tính một lần.", "20.000.000 + 1.000.000 + 1.363.632 + 0 + 2.000.000 = 24.363.632 đ"],
+      B: ["Bảo hiểm người lao động đóng", "Gồm BHXH 8%, BHYT 1,5% và BHTN 1%.", "20.000.000 × 10,5% = 2.100.000 đ"],
+      T: ["Thuế thu nhập cá nhân", "Áp dụng biểu thuế lũy tiến từng phần cho cá nhân cư trú.", "5.400.000 × 5% = 270.000 đ"],
+      K: ["Khấu trừ khác", "Chỉ ghi khoản có căn cứ hợp pháp, ví dụ hoàn tạm ứng.", "0 đ"],
+      L: ["Lương theo công", "Quy đổi theo lịch làm việc tháng.", "20.000.000 ÷ 22 × 22 = 20.000.000 đ"],
+      P: ["Phụ cấp", "Tổng phụ cấp thực trả chưa nằm trong L.", "1.000.000 đ"],
+      O: ["Tiền làm thêm giờ", "Cộng tiền từng nhóm giờ làm thêm.", "113.636 × 1,5 × 8 = 1.363.632 đ"],
+      D: ["Tiền trả thêm ca đêm thường", "Giờ làm 22h–06h trong ca thường (+30%).", "0 đ"],
+      R: ["Thưởng và thu nhập khác", "KPI, hoa hồng và các khoản thực trả còn lại.", "2.000.000 đ"],
+      M: ["Lương tháng", "Mức lương công việc theo hợp đồng.", "20.000.000 đ/tháng"],
+      c: ["Công chuẩn", "Số ngày làm việc bình thường theo lịch tháng.", "Lấy từ bảng chấm công."],
+      d: ["Công hưởng lương", "Ngày làm thực tế + ngày nghỉ phép/lễ hưởng lương.", "Lấy từ bảng chấm công."],
+      W: ["Đơn giá giờ", "Tiền lương giờ thực trả theo Điều 55 NĐ 145/2020.", "Lương ÷ (Công chuẩn × 8h)"],
+      a: ["Hệ số làm thêm", "Ngày thường 150%, nghỉ tuần 200%, lễ 300%...", "1,5"],
+      h: ["Số giờ làm thêm", "Tách theo loại ngày và khung giờ.", "8 giờ"],
+      S: ["Căn cứ BHXH và BHYT", "Trần từ 07/2026 là 50,6 triệu đồng/tháng.", "20.000.000 đ"],
+      U: ["Căn cứ BHTN", "Trần bằng 20 lần lương tối thiểu vùng.", "20.000.000 đ"],
+      X: ["Thu nhập tính thuế", "max(0, Gross − miễn thuế − BH − giảm trừ).", "5.400.000 đ"],
+      r: ["Thuế suất bậc áp dụng", "Tra theo bậc của X.", "5%"],
+      q: ["Số trừ nhanh", "Khoản điều chỉnh theo bậc thuế.", "0 đ"]
+    };
+
+    document.querySelectorAll('article').forEach(block => {
+      const box = block.querySelector('.explain');
+      block.querySelectorAll('.math button').forEach(btn => {
+        btn.onclick = () => {
+          const show = btn.getAttribute('aria-expanded') === 'false';
+          block.querySelectorAll('.math button').forEach(el => el.setAttribute('aria-expanded', 'false'));
+          box.hidden = !show;
+          if (show) {
+            btn.setAttribute('aria-expanded', 'true');
+            const [title, desc, example] = notes[btn.dataset.k];
+            box.innerHTML = `<b>${title}</b><p>${desc}</p><small>${example}</small>`;
+          }
+        };
+      });
+    });
+
+    const toggleAllBtn = document.getElementById('toggleAll');
+    let allOpen = false;
+    toggleAllBtn.addEventListener('click', () => {
+      allOpen = !allOpen;
+      document.querySelectorAll('article details').forEach(d => d.open = allOpen);
+      toggleAllBtn.textContent = allOpen ? 'Thu gọn bảng phụ' : 'Mở tất cả bảng phụ';
+    });
+
+    // --- MODULE CHẤM CÔNG ---
+    const dayNames = ['Chủ nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'];
+    let attData = [];
+
+    function isWeekend(dayOfWeek, schedule) {
+      return schedule === 'sat-sun' ? (dayOfWeek === 0 || dayOfWeek === 6) : dayOfWeek === 0;
+    }
+
+    function buildAttendance() {
+      const month = Number(document.getElementById('att-month').value);
+      const year = Number(document.getElementById('att-year').value) || 2026;
+      const schedule = document.getElementById('att-schedule').value;
+      const daysInMonth = new Date(year, month, 0).getDate();
+
+      attData = [];
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dow = new Date(year, month - 1, d).getDay();
+        const wknd = isWeekend(dow, schedule);
+        attData.push({
+          day: d,
+          dow,
+          wknd,
+          status: wknd ? 'off' : 'full',
+          ot1: (!wknd && (d === 5 || d === 10 || d === 15 || d === 21)) ? 2 : 0, // mẫu 8h OT
+          ot2: 0,
+          night: 0
+        });
+      }
+      renderAttendance();
+    }
+
+    function renderAttendance() {
+      const tbody = document.getElementById('att-body');
+      tbody.innerHTML = attData.map((row, idx) => `
+        <tr class="${row.wknd ? 'weekend-row' : ''}">
+          <td><b>${String(row.day).padStart(2, '0')}</b></td>
+          <td>${dayNames[row.dow]}</td>
+          <td>
+            <select data-idx="${idx}" data-field="status">
+              <option value="full" ${row.status === 'full' ? 'selected' : ''}>Đi làm đủ (1 công)</option>
+              <option value="half" ${row.status === 'half' ? 'selected' : ''}>Nửa công (0,5 công)</option>
+              <option value="leave" ${row.status === 'leave' ? 'selected' : ''}>Nghỉ phép hưởng lương (1 công)</option>
+              <option value="holiday" ${row.status === 'holiday' ? 'selected' : ''}>Nghỉ lễ, Tết (1 công)</option>
+              <option value="unpaid" ${row.status === 'unpaid' ? 'selected' : ''}>Nghỉ không lương (0 công)</option>
+              <option value="off" ${row.status === 'off' ? 'selected' : ''}>Nghỉ tuần</option>
+            </select>
+          </td>
+          <td class="num"><input type="number" min="0" max="12" step="0.5" value="${row.ot1}" data-idx="${idx}" data-field="ot1"></td>
+          <td class="num"><input type="number" min="0" max="12" step="0.5" value="${row.ot2}" data-idx="${idx}" data-field="ot2"></td>
+          <td class="num"><input type="number" min="0" max="8" step="0.5" value="${row.night}" data-idx="${idx}" data-field="night"></td>
+        </tr>
+      `).join('');
+
+      tbody.querySelectorAll('select, input').forEach(el => {
+        el.addEventListener('change', e => {
+          const i = Number(e.target.dataset.idx);
+          const f = e.target.dataset.field;
+          attData[i][f] = f === 'status' ? e.target.value : Math.max(0, Number(e.target.value) || 0);
+          updateAttendanceSummary();
+        });
+      });
+
+      updateAttendanceSummary();
+    }
+
+    function updateAttendanceSummary() {
+      let std = 0, paid = 0, leave = 0, unpaid = 0, ot1 = 0, ot2 = 0, night = 0;
+      attData.forEach(r => {
+        if (!r.wknd) std += 1;
+        if (r.status === 'full') paid += 1;
+        else if (r.status === 'half') { paid += 0.5; if (!r.wknd) unpaid += 0.5; }
+        else if (r.status === 'leave' || r.status === 'holiday') { paid += 1; leave += 1; }
+        else if (r.status === 'unpaid') unpaid += 1;
+
+        ot1 += r.ot1;
+        ot2 += r.ot2;
+        night += r.night;
+      });
+
+      document.getElementById('sum-std').textContent = std;
+      document.getElementById('sum-paid').textContent = paid;
+      document.getElementById('sum-leave').textContent = leave;
+      document.getElementById('sum-unpaid').textContent = unpaid;
+      document.getElementById('sum-ot1').textContent = ot1 + ' h';
+      document.getElementById('sum-ot2').textContent = ot2 + ' h';
+      document.getElementById('sum-night').textContent = night + ' h';
+
+      return { std, paid, ot1, ot2, night };
+    }
+
+    document.getElementById('att-month').addEventListener('change', buildAttendance);
+    document.getElementById('att-year').addEventListener('change', buildAttendance);
+    document.getElementById('att-schedule').addEventListener('change', buildAttendance);
+
+    document.getElementById('btn-fill-full').addEventListener('click', () => {
+      attData.forEach(r => { r.status = r.wknd ? 'off' : 'full'; });
+      renderAttendance();
+    });
+
+    document.getElementById('btn-clear-ot').addEventListener('click', () => {
+      attData.forEach(r => { r.ot1 = 0; r.ot2 = 0; r.night = 0; });
+      renderAttendance();
+    });
+
+    document.getElementById('btn-sync-salary').addEventListener('click', () => {
+      const s = updateAttendanceSummary();
+      const salaryVal = Math.max(0, Number(document.getElementById('salary').value) || 0);
+      document.getElementById('standard').value = s.std || 22;
+      document.getElementById('paid').value = s.paid;
+      document.getElementById('ot1').value = s.ot1;
+      document.getElementById('ot2').value = s.ot2;
+      document.getElementById('night').value = s.night;
+      if (s.std > 0) {
+        document.getElementById('wage').value = Math.round(salaryVal / (s.std * 8));
+      }
+      calc();
+
+      // Chuyển sang tab Tính lương và hiện thông báo
+      document.querySelector('[data-tab="salary-tab"]').click();
+      const banner = document.getElementById('sync-banner');
+      banner.style.display = 'block';
+      setTimeout(() => { banner.style.display = 'none'; }, 3500);
+    });
+
+    // --- MÁY TÍNH LƯƠNG ---
+    const $ = id => document.getElementById(id);
+    const v = id => Math.max(0, Number($(id).value) || 0);
+    const fmt = n => Math.round(n).toLocaleString('vi-VN') + ' ₫';
+
+    const initial = {};
+    document.querySelectorAll('#salary-tab input, #salary-tab select').forEach(el => {
+      initial[el.id] = el.value;
+      el.addEventListener('input', calc);
+      el.addEventListener('change', calc);
+    });
+
+    function tax(t) {
+      let p = 0, prev = 0;
+      const brackets = [[1e7, 0.05], [3e7, 0.10], [6e7, 0.20], [1e8, 0.30], [Infinity, 0.35]];
+      for (const [limit, rate] of brackets) {
+        p += Math.max(0, Math.min(t, limit) - prev) * rate;
+        prev = limit;
+        if (t <= limit) break;
+      }
+      return p;
+    }
+
+    function calc() {
+      const period = $('period').value;
+      const minimums = period === '27'
+        ? [5700000, 5080000, 4450000, 4040000]
+        : [5310000, 4730000, 4140000, 3700000];
+      const minimum = minimums[Number($('region').value)];
+      const cap = period === 'early' ? 46800000 : 50600000;
+
+      const days = v('standard');
+      const paid = v('paid');
+      const salary = v('salary') * (days ? Math.min(paid, days) / days : 0);
+      const w = v('wage');
+
+      const ot = w * (1.5 * v('ot1') + 2.0 * v('ot2') + 3.0 * v('ot3'));
+      const night = w * 0.3 * v('night');
+      const gross = salary + v('allowance') + v('bonus') + ot + night;
+
+      const b = Math.min(v('base'), cap);
+      const u = Math.min(v('base'), 20 * minimum);
+      const bh = 0.095 * b + 0.01 * u;
+      const company = 0.205 * b + 0.01 * u;
+
+      const exempt = Math.min(gross, ot + v('exempt'));
+      const t = Math.max(0, gross - exempt - bh - 15500000 - v('dep') * 6200000 - v('ded'));
+      const pit = tax(t);
+      const net = gross - bh - pit - v('other');
+
+      $('net').textContent = fmt(net);
+
+      const rows = [
+        ['Lương theo công', salary],
+        ['Phụ cấp + thưởng', v('allowance') + v('bonus')],
+        ['OT + tăng thêm ca đêm', ot + night],
+        ['Tổng Gross', gross],
+        ['BHXH (8%)', 0.08 * b],
+        ['BHYT (1,5%)', 0.015 * b],
+        ['BHTN (1%)', 0.01 * u],
+        ['Thu nhập tính thuế', t],
+        ['Thuế TNCN', pit],
+        ['Khấu trừ khác', v('other')],
+        ['BH doanh nghiệp', company],
+        ['Tổng chi phí DN', gross + company + 0.02 * b]
+      ];
+
+      $('rows').innerHTML = rows
+        .map(([k, n]) => `<div class="row"><span>${k}</span><span>${fmt(n)}</span></div>`)
+        .join('');
+
+      const warnings = [];
+      if (v('salary') < minimum) warnings.push('Lương hợp đồng thấp hơn mức tối thiểu vùng.');
+      if (v('base') < minimum) warnings.push('Căn cứ BH dưới mức lương tối thiểu vùng.');
+      if (!days || paid > days) warnings.push('Công hưởng lương không được vượt công chuẩn.');
+      if (v('ot1') + v('ot2') + v('ot3') > 40) warnings.push('Tổng giờ OT vượt 40 giờ/tháng.');
+      if (v('other') > gross - bh - pit) warnings.push('Khấu trừ vượt số tiền có thể chi trả.');
+      $('warnings').textContent = warnings.join(' ');
+    }
+
+    $('reset').addEventListener('click', () => {
+      for (const [k, val] of Object.entries(initial)) $(k).value = val;
+      calc();
+    });
+
+    buildAttendance();
+    calc();
+  </script>
+</body>
+</html>
